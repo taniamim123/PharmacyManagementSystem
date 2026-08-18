@@ -1,0 +1,47 @@
+@model IEnumerable<PharmacyManagementSystem.Models.Product>
+
+@{
+    ViewData["Title"] = "Manage Products";
+}
+
+<div style="background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); min-height: 90vh; padding: 30px 0;">
+    <div class="container">
+        <h2 class="mb-3 fw-bold text-success">Manage Products (Inventory)</h2>
+
+        <p>
+            <a asp-action="Create" class="btn btn-primary shadow-sm">Create New Product</a>
+        </p>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.Name)</th>
+                            <th>@Html.DisplayNameFor(model => model.Category)</th>
+                            <th>@Html.DisplayNameFor(model => model.Price)</th>
+                            <th>@Html.DisplayNameFor(model => model.StockQuantity)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Category)</td>
+                                <td>$@item.Price.ToString("0.00")</td>
+                                <td>@Html.DisplayFor(modelItem => item.StockQuantity)</td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm text-dark fw-semibold">Edit</a> |
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm text-white">Details</a> |
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

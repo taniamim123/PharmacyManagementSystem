@@ -1,0 +1,65 @@
+﻿@model IEnumerable<PharmacyManagementSystem.Models.Product>
+
+@{
+    ViewData["Title"] = "Pharmacy Catalog";
+}
+
+<div style="background: linear-gradient(rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.88)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; min-height: 90vh; padding: 30px 0;">
+    <div class="container mt-2">
+        <h2 class="fw-bold text-white mb-3">Online Pharmacy Catalog</h2>
+        <hr class="text-white" />
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                // Check if product is expired or expiring within 1 day (Current date: 2026-08-18)
+                bool isExpiringSoon = item.ExpiryDate != default && item.ExpiryDate <= DateTime.Now.AddDays(1);
+                string redBorder = (item.ExpiryDate == default || isExpiringSoon) ? "border: 2px solid red;" : "";
+
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 shadow-sm bg-white" style="@redBorder">
+
+                        <!-- Product Image Display -->
+                        @if (!string.IsNullOrEmpty(item.ImageUrl))
+                        {
+                            <img src="@item.ImageUrl" class="card-img-top" style="height: 160px; object-fit: cover;" alt="Product Image" />
+                        }
+                        else
+                        {
+                            <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500" class="card-img-top" style="height: 160px; object-fit: cover;" alt="Default Medicine" />
+                        }
+
+                        <div class="card-body">
+                            <h5 class="card-title">@item.Name</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Category: @item.Category</h6>
+
+                            <!-- Optional Company Name Display -->
+                            @if (!string.IsNullOrEmpty(item.CompanyName))
+                            {
+                                <p class="card-text text-secondary mb-1"><small>Company: @item.CompanyName</small></p>
+                            }
+
+                            <p class="card-text text-success fw-bold mb-1">$@item.Price.ToString("0.00")</p>
+                            <p class="card-text text-muted mb-1"><small>Stock: @item.StockQuantity</small></p>
+
+                            <p class="card-text mb-3">
+                                <small class="text-danger fw-bold">
+                                    Expires: @(item.ExpiryDate == default ? "Not Set" : item.ExpiryDate.ToString("yyyy-MM-dd"))
+                                    @if (isExpiringSoon)
+                                    {
+                                        <span>(Expiring Soon!)</span>
+                                    }
+                                </small>
+                            </p>
+
+                            <form asp-action="AddToCart" method="post" class="d-flex align-items-center gap-2">
+                                <input type="hidden" name="productId" value="@item.Id" />
+                                <input type="number" name="quantity" value="1" min="1" max="@item.StockQuantity" class="form-control w-25" />
+                                <button type="submit" class="btn btn-primary btn-sm">Add to Cart</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

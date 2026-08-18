@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Admin Login";
+}
+
+<div style="background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; min-height: 90vh; display: flex; align-items: center; justify-content: center; padding: 30px 0;">
+    <div class="card shadow-lg border-0 p-4" style="width: 100%; max-width: 420px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);">
+        <div class="card-body">
+            <div class="text-center mb-4">
+                <h3 class="fw-bold text-dark">Admin Store Access</h3>
+                <p class="text-muted small">Secure & Private Management Portal</p>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger text-center py-2">
+                    @ViewBag.Error
+                </div>
+            }
+
+            <form asp-action="Login" method="post">
+                <div class="mb-3">
+                    <label class="control-label fw-semibold">Enter Admin Password</label>
+                    <input type="password" name="password" class="form-control form-control-lg" placeholder="••••••••" required />
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-dark btn-lg shadow-sm">Login to Manage Store</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

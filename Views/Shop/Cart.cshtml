@@ -1,0 +1,53 @@
+﻿@model IEnumerable<PharmacyManagementSystem.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Shopping Cart";
+}
+
+<div class="container mt-4">
+    <h2>Your Shopping Cart</h2>
+    <hr />
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">Your cart is empty. <a asp-action="Index" class="alert-link">Back to Shop</a></div>
+    }
+    else
+    {
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Product</th>
+                    <th class="text-center">Price</th>
+                    <th class="text-center">Quantity</th>
+                    <th class="text-end">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td class="text-center">$@item.Price.ToString("0.00")</td>
+                        <td class="text-center">@item.Quantity</td>
+                        <td class="text-end">$@item.TotalPrice.ToString("0.00")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="card p-4 bg-light mt-4 shadow-sm">
+            <h4 class="mb-3">Checkout Details</h4>
+            <form asp-action="Checkout" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Customer Name</label>
+                    <input type="text" name="customerName" class="form-control" placeholder="Enter customer name" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Phone Number</label>
+                    <input type="text" name="phoneNumber" class="form-control" placeholder="Enter phone number" required />
+                </div>
+                <button type="submit" class="btn btn-success px-4 py-2 fw-bold shadow-sm">Complete Purchase & Generate Bill</button>
+            </form>
+        </div>
+    }
+</div>

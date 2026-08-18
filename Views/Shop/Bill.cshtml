@@ -1,0 +1,74 @@
+﻿@model PharmacyManagementSystem.Models.Order
+
+@{
+    ViewData["Title"] = "Bill / Invoice";
+}
+
+<div class="container-fluid py-5" style="background: linear-gradient(rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.92)), url('https://images.unsplash.com/photo-1556742049-0a67d55362a5?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed; background-size: cover; min-height: 100vh;">
+    <div class="container" style="max-width: 800px;">
+        <div class="card shadow-lg border-0 p-5 bg-white rounded-3">
+
+            <!-- Header Logo -->
+            <div class="text-center mb-4 border-bottom pb-3">
+                <div class="d-inline-flex align-items-center justify-content-center bg-success text-white rounded-circle mb-2 shadow" style="width: 55px; height: 55px; font-size: 28px; font-weight: bold;">
+                    ✚
+                </div>
+                <h2 class="fw-bold text-success m-0">MediCare Online Pharmacy</h2>
+                <p class="text-muted small m-0">123 Health Street, Dhaka | Phone: +880123456789</p>
+            </div>
+
+            <!-- Customer & Bill Info (Directly from Database Order Model) -->
+            <div class="row mb-4">
+                <div class="col-6">
+                    <p class="mb-1"><strong>Customer Name:</strong> @Model.CustomerName</p>
+                    <p class="mb-1"><strong>Phone:</strong> @Model.PhoneNumber</p>
+                </div>
+                <div class="col-6 text-end">
+                    <p class="mb-1"><strong>Bill ID:</strong> #@Model.Id</p>
+                    <p class="mb-1"><strong>Order Date:</strong> @Model.OrderDate.ToString("yyyy-MM-dd HH:mm:ss")</p>
+                </div>
+            </div>
+
+            <!-- Items Table -->
+            <div class="table-responsive mb-4">
+                <table class="table table-bordered align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Item Description</th>
+                            <th class="text-center">Price</th>
+                            <th class="text-center">Qty</th>
+                            <th class="text-end">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.OrderDetails != null)
+                        {
+                            foreach (var detail in Model.OrderDetails)
+                            {
+                                decimal subtotal = detail.Price * detail.Quantity;
+                                <tr>
+                                    <td>@detail.ProductName</td>
+                                    <td class="text-center">$@detail.Price.ToString("0.00")</td>
+                                    <td class="text-center">@detail.Quantity</td>
+                                    <td class="text-end">$@subtotal.ToString("0.00")</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Total Amount -->
+            <div class="text-end mb-4">
+                <h4 class="fw-bold text-dark">Total Amount: <span class="text-success">$@Model.TotalAmount.ToString("0.00")</span></h4>
+            </div>
+
+            <!-- Buttons -->
+            <div class="text-center d-flex justify-content-center gap-3">
+                <button onclick="window.print();" class="btn btn-primary px-4 shadow-sm">Print Bill</button>
+                <a asp-controller="Shop" asp-action="Index" class="btn btn-secondary px-4 shadow-sm">Back to Catalog</a>
+            </div>
+
+        </div>
+    </div>
+</div>
